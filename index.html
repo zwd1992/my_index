@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026程序员运势抽奖</title>
+    <!-- tsParticles Fireworks 背景烟花 -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-preset-fireworks@2/tsparticles.preset.fireworks.bundle.min.js"></script>
+    <!-- canvas-confetti 抽奖烟花 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        body { margin: 0; font-family: sans-serif; text-align: center; color: #fff; overflow: hidden; }
+        #tsparticles { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
+        .container { position: relative; padding: 50px; }
+        h1 { font-size: 36px; margin-bottom: 20px; }
+        button { padding: 20px 50px; font-size: 28px; background: #07c160; color: white; border: none; border-radius: 15px; cursor: pointer; }
+        button:hover { background: #059c4a; }
+        #result { margin-top: 40px; font-size: 32px; min-height: 100px; }
+        p { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <!-- 背景烟花粒子 -->
+    <div id="tsparticles"></div>
+
+    <div class="container">
+        <h1>2026元旦专属：抽你的程序员运势</h1>
+        <p>点击按钮，烟花庆祝你的好运！（可反复抽）</p>
+        <button onclick="draw()">抽运势！🎆</button>
+        <div id="result"></div>
+        <p>分享给朋友，一起迎接2026～</p>
+    </div>
+
+    <script>
+        // 初始化背景烟花粒子
+        (async () => {
+            await loadFireworksPreset(tsParticles);
+            await tsParticles.load("tsparticles", {
+                preset: "fireworks",
+                background: { color: { value: "#000" } },
+                fullScreen: { enable: true, zIndex: -1 }
+            });
+        })();
+
+        const fortunes = [
+            "事业运爆棚：2026年你会拿到心仪的offer，或者项目大获成功！",
+            "代码运超强：bug少到几乎为零，review一次通过。",
+            "财运亨通：开源项目星标破万，或者副业收入翻倍。",
+            "学习运满分：掌握Rust扩展、No-GIL模式，成为团队大牛。",
+            "爱情运甜蜜：遇到一个懂代码的灵魂伴侣，一起debug人生。",
+            "健康运优秀：每天准时下班，早睡早起，身体棒棒。",
+            "惊喜运来袭：王者荣耀、英雄联盟10连胜。",
+            "人脉运旺盛：认识大佬，合作机会源源不断。",
+            "创意运爆发：开发出一个爆款Python工具，全网转发。",
+            "平淡运安稳：一切顺利，没有大起大落，平安顺遂。"
+        ];
+
+        function draw() {
+            const result = fortunes[Math.floor(Math.random() * fortunes.length)];
+            document.getElementById('result').innerHTML = '<h2>🎉 ' + result + '</h2><p>新年快乐！继续抽～</p>';
+
+            // 触发烟花动画（多发彩带+烟花效果）
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            confetti({ particleCount: 50, angle: 60, spread: 55, origin: { x: 0 } });
+            confetti({ particleCount: 50, angle: 120, spread: 55, origin: { x: 1 } });
+            // 持续5秒烟花
+            const duration = 5 * 1000;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: randomInRange(55, 125), spread: randomInRange(50, 70), origin: { y: randomInRange(0.4, 0.7) } });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        function randomInRange(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+    </script>
+</body>
+</html>
